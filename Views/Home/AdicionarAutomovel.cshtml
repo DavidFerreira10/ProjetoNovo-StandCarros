@@ -1,0 +1,100 @@
+@using ProjetoNovo.Models
+<!--import do viewmodel com os dados-->
+@model Carro
+
+
+@{
+    ViewData["Title"] = "AdicionarAutomovel";
+}
+
+<div class="container mt-4">
+
+    <form asp-controller="Home" asp-action="AdicionarAutomovel" method="post" class="row g-3 needs-validation" novalidate>
+
+        <div class="card shadow-sm p-0">
+
+            <!-- Cabeçalho do cartão -->
+            <div class="card-header bg-white p-3">
+                <h5 class="card-title fw-bold mb-1">
+                    Adicionar Veículo
+                </h5>
+                <p class="card-text text-secondary mb-0">
+                    Indica as características do veículo que queres adicionar.
+                </p>
+            </div>
+
+            <!-- Corpo do cartão -->
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- Tipo de veículo -->
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">
+                            Tipo de Veículo
+                        </label>
+                        <div class="d-flex gap-4 flex-wrap">
+                            <div class="form-check">
+                                <input asp-for="Tipo_uso" class="form-check-input" type="radio" id="radio_usados" value="Usado">
+                                <label class="form-check-label" asp-for="Tipo_uso">Carros Usados</label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="Tipo_uso" class="form-check-input" type="radio" id="radio_novos" value="Novo">
+                                <label class="form-check-label" asp-for="Tipo_uso">Carros Novos</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marca do automóvel -->
+                    <div class="col-md-4 g-7">
+
+                        <label asp-for="Nome" class="form-label">Marca do Automóvel</label>
+
+                        <input asp-for="Nome" type="text" class="form-control" id="marca" placeholder="Ex.: BMW" required>
+                        <div class="invalid-feedback"> Por favor, indica a marca do automóvel.</div>
+                    </div>
+
+                    <div class="col-md-4 g-7">
+
+                        <label asp-for="Ano" class="form-label">Ano</label>
+
+                        <input asp-for="Ano" type="text" class="form-control" id="ano" placeholder="Ex.: 2001" required>
+                        <div class="invalid-feedback"> Por favor, indica o ano de fabrico do automóvel.</div>
+                    </div>
+
+                    <div class="col-md-4 g-7">
+
+                        <label asp-for="Kms" class="form-label">Quilómetros</label>
+
+                        <input asp-for="Kms" type="number" class="form-control" id="ano" placeholder="Ex.: 125486" required>
+                        <div class="invalid-feedback"> Por favor, indica os quilómetros do automóvel.</div>
+                    </div>
+
+                    <div class="col-6">
+
+                        <label asp-for="Preco" class="form-label">Preço</label>
+                        
+                        <input asp-for="Preco" type="range" class="form-range" min="0" max="100000" id="range4">
+                        <output for="range4" id="rangeValue" aria-hidden="true"></output>
+
+                        <script>
+                        // This is an example script, please modify as needed
+                        const rangeInput = document.getElementById('range4');
+                        const rangeOutput = document.getElementById('rangeValue');
+
+                        // Set initial value
+                        rangeOutput.textContent = rangeInput.value;
+
+                        rangeInput.addEventListener('input', function() {
+                            rangeOutput.textContent = this.value;
+                        });
+                        </script>
+                    </div>
+
+                    <div class="col-7 g-12">
+                        <button type="submit" class="btn btn-primary">Submeter</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

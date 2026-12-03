@@ -1,0 +1,50 @@
+@using ProjetoNovo.Models
+<!--import do viewmodel com os dados-->
+@model Carro
+
+
+@{
+    ViewData["Title"] = "Apagar";
+}
+
+<div class="container mt-4">
+
+    <form asp-controller="Home" asp-action="Apagar" method="post" class="row g-3 needs-validation" novalidate>
+        <input type="hidden" asp-for="Id" />
+        <!-- Cabeçalho do cartão -->
+            <div class="card-header bg-white p-3">
+                <h5 class="card-title fw-bold mb-1">
+                    Apagar Veículo
+                </h5>
+                <p class="card-text text-secondary mb-0">
+                    Confirma se é este o veículo que queres remover.
+                </p>
+            </div>
+        <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@Model.Nome</h5>
+
+                        <p class="card-text">
+                            Preço: @Model.Preco.ToString("N2") €
+                        </p>
+
+                        <p class="card-text">
+                            Ano: @Model.Ano
+                        </p>
+
+                        <p class="card-text">
+                            Quilómetros: @Model.Kms.ToString() Kms
+                        </p>
+
+                        <p class="card-text">
+                            Tipo: @Model.Tipo_uso
+                        </p>
+                        <div class="col-7 g-12">
+                            <button type="submit" class="btn btn-primary">Remover Veículo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </form>
+</div>
