@@ -2,15 +2,11 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoNovo.Models;
 using ProjetoNovo.Models.dados;
+using ProjetoNovo.Data;
 
 namespace ProjetoNovo.Controllers;
-
-
-
 public class HomeController : Controller
 {
-
-    private static readonly List<Carro> listaCarros = new();
 
     public IActionResult Index()
     {
@@ -29,19 +25,9 @@ public class HomeController : Controller
 
     public IActionResult Vender(string? marca)
     {
-        if (listaCarros.Count == 0)
-        {
-            listaCarros.Add(new Carro("Ferrari 812", 300000, "Novo", 2025, 1000,1));
-            listaCarros.Add(new Carro("Bugatti Chiron", 2000000, "Novo", 2026, 1056,2));
-            listaCarros.Add(new Carro("Ford Mustang", 150000, "Novo", 2025, 1547,3));
-            listaCarros.Add(new Carro("Audi A4", 3000, "Usado", 2003, 154700,4));
-            listaCarros.Add(new Carro("Toyota Yaris", 2700, "Usado", 2006, 2013654,5));
-            listaCarros.Add(new Carro("Ford Focus", 1500, "Usado", 2013, 197584,6));
-        }
-
         var dados = new dadosViewModel
         {
-            Carros = listaCarros.ToList(),
+            Carros = DataCarro.Carros.ToList(),
             Cliente = new Cliente("David", "ola@gmail.com")
         };
 
@@ -76,8 +62,8 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult AdicionarAutomovel(Carro carro)
     {   
-        carro.Id = listaCarros.Count() + 1;
-        listaCarros.Add(carro);
+        carro.Id = DataCarro.Carros.Count() + 1;
+        DataCarro.Carros.Add(carro);
         
         return RedirectToAction("Vender");
     }
@@ -87,7 +73,7 @@ public class HomeController : Controller
 
         var carro1 = new Carro();
        
-        foreach (var carro in listaCarros)
+        foreach (var carro in DataCarro.Carros)
         {
             if(id == carro.Id)
             {
@@ -104,7 +90,7 @@ public class HomeController : Controller
     public IActionResult Editar(Carro carro)
     {   
 
-        var carroExistente = listaCarros.FirstOrDefault(c => c.Id == carro.Id);
+        var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == carro.Id);
 
         if (carroExistente != null)
         {
@@ -124,7 +110,7 @@ public class HomeController : Controller
 
         var carro1 = new Carro();
        
-        foreach (var carro in listaCarros)
+        foreach (var carro in DataCarro.Carros)
         {
             if(id == carro.Id)
             {
@@ -141,11 +127,11 @@ public class HomeController : Controller
     public IActionResult Apagar(Carro carro)
     {   
 
-        var carroExistente = listaCarros.FirstOrDefault(c => c.Id == carro.Id);
+        var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == carro.Id);
 
         if (carroExistente != null)
         {
-            listaCarros.Remove(carroExistente);
+            DataCarro.Carros.Remove(carroExistente);
         }
         
         return RedirectToAction("Vender");
