@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ProjetoNovo.Data;
 using ProjetoNovo.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ProjetoNovo.Controllers
 {
@@ -8,76 +9,92 @@ namespace ProjetoNovo.Controllers
     [Route("api/Api")]
     public class ApiController : ControllerBase
     {
-        [HttpGet]
-        public IActionResult GetCarro()
+        private readonly AppDbContext _db;
+
+        public ApiController(AppDbContext context)
         {
+            _db = context;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetCarro()
+        {
+            var carros = await _db.Carros.ToListAsync();
+
             return Ok(DataCarro.Carros);
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetID(int id)
+        public async Task<IActionResult> GetID(int id)
         {
-            var carro = DataCarro.Carros.FirstOrDefault(c => c.Id == id);
+            var carro = await _db.Carros.FindAsync(id);
 
-            if(carro != null)
-            {
-                return Ok(carro);
-            }
-            else
+            if (carro == null)
             {
                 return NotFound();
             }
+
+            return Ok(carro);
             
         }
 
         [HttpPost]
-        public IActionResult AddCarro(Carro carro)
+        public async Task<IActionResult> AddCarro(Carro carro)
         {
-            carro.Id = DataCarro.Carros.Count() + 1;
-            DataCarro.Carros.Add(carro);
+            _db.Carros.Add(carro);
 
-            return Created();
+            await _db.SaveChangesAsync();
+
+            return CreatedAtAction(
+                nameof(GetID),
+                new { id = carro.Id },
+                carro
+            );
          
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateCarro(int id, Carro carro)
+        public async Task<IActionResult> UpdateCarro(int id, Carro carro)
         {
-            var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == id);
-
-            if (carroExistente != null)
+            if (id != carro.Id)
             {
-                carroExistente.Nome = carro.Nome;
-                carroExistente.Preco = carro.Preco;
-                carroExistente.Tipo_uso = carro.Tipo_uso;
-                carroExistente.Ano = carro.Ano;
-                carroExistente.Kms = carro.Kms;
-
-                return NoContent();
+                return BadRequest();
             }
-            else
+
+            var carroExistente = await _db.Carros.FindAsync(id);
+
+            if (carroExistente == null)
             {
                 return NotFound();
             }
+
+            carroExistente.Nome = carro.Nome;
+            carroExistente.Preco = carro.Preco;
+            carroExistente.Tipo_uso = carro.Tipo_uso;
+            carroExistente.Ano = carro.Ano;
+            carroExistente.Kms = carro.Kms;
+
+            await _db.SaveChangesAsync();
+
+            return NoContent();
             
         }
 
         [HttpDelete("{id}")]
-        public IActionResult DeleteCarro(int id)
+        public async Task<IActionResult> DeleteCarro(int id)
         {
-            var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == id);
+            var carro = await _db.Carros.FindAsync(id);
 
-            if (carroExistente != null)
-            {
-                DataCarro.Carros.Remove(carroExistente);
-
-                return NoContent();
-            }
-            else
+            if (carro == null)
             {
                 return NotFound();
             }
-         
+
+            _db.Carros.Remove(carro);
+
+            await _db.SaveChangesAsync();
+
+            return NoContent();
         }
     }
 }

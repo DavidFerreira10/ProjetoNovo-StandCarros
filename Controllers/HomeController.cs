@@ -3,10 +3,17 @@ using Microsoft.AspNetCore.Mvc;
 using ProjetoNovo.Models;
 using ProjetoNovo.Models.dados;
 using ProjetoNovo.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace ProjetoNovo.Controllers;
 public class HomeController : Controller
 {
+    private readonly AppDbContext _db;
+
+    public HomeController(AppDbContext context)
+    {
+        _db = context;
+    }
 
     public IActionResult Index()
     {
@@ -23,28 +30,20 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Vender(string? marca)
+    public async Task<IActionResult> Vender(string? marca)
     {
+        var carros = await _db.Carros.ToListAsync();
+
         var dados = new dadosViewModel
         {
-            Carros = DataCarro.Carros.ToList(),
+            Carros = carros,
             Cliente = new Cliente("David", "ola@gmail.com")
         };
 
-        List<Carro> carfilter = new List<Carro>();
-
         if (!string.IsNullOrWhiteSpace(marca))
         {
-            foreach (var carro in dados.Carros)
-            {
-                if(carro.Nome!.Contains(marca, StringComparison.OrdinalIgnoreCase))
-                {
-                    carfilter.Add(carro);
-                }
-            }
-            dados.Carros = carfilter;
-        }  
-
+            dados.Carros = dados.Carros.Where(c => c.Nome!.Contains(marca,StringComparison.OrdinalIgnoreCase)).ToList();
+        }
         return View(dados);
     }
     public IActionResult Alugar()
@@ -60,37 +59,34 @@ public class HomeController : Controller
     }
 
     [HttpPost]
-    public IActionResult AdicionarAutomovel(Carro carro)
+    public async Task<IActionResult> AdicionarAutomovel(Carro carro)
     {   
-        carro.Id = DataCarro.Carros.Count() + 1;
-        DataCarro.Carros.Add(carro);
+        _db.Carros.Add(carro);
+
+        await _db.SaveChangesAsync();
         
         return RedirectToAction("Vender");
     }
     [HttpGet]
-    public IActionResult Editar(int id)
+    public async Task<IActionResult> Editar(int id)
     {   
 
-        var carro1 = new Carro();
-       
-        foreach (var carro in DataCarro.Carros)
+        var carro = await _db.Carros.FindAsync(id);
+
+        if (carro == null)
         {
-            if(id == carro.Id)
-            {
-                carro1 = carro;
-                break;
-            }
+            return NotFound();
         }
 
-        return View(carro1);
+        return View(carro);
         
     }
 
     [HttpPost]
-    public IActionResult Editar(Carro carro)
+    public async Task<IActionResult> Editar(Carro carro)
     {   
 
-        var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == carro.Id);
+        var carroExistente = await _db.Carros.FindAsync(carro.Id);
 
         if (carroExistente != null)
         {
@@ -99,40 +95,42 @@ public class HomeController : Controller
             carroExistente.Tipo_uso = carro.Tipo_uso;
             carroExistente.Ano = carro.Ano;
             carroExistente.Kms = carro.Kms;
+
+            await _db.SaveChangesAsync();
         }
         
         return RedirectToAction("Vender");
     }
 
     [HttpGet]
-    public IActionResult Apagar(int id)
+    public async Task<IActionResult> Apagar(int id)
     {   
 
-        var carro1 = new Carro();
-       
-        foreach (var carro in DataCarro.Carros)
+        var carro = await _db.Carros.FindAsync(id);
+
+        if (carro == null)
         {
-            if(id == carro.Id)
-            {
-                carro1 = carro;
-                break;
-            }
+            return NotFound();
         }
 
-        return View(carro1);
+        return View(carro);
         
     }
 
     [HttpPost]
-    public IActionResult Apagar(Carro carro)
+    public async Task<IActionResult> Apagar(Carro carro)
     {   
 
-        var carroExistente = DataCarro.Carros.FirstOrDefault(c => c.Id == carro.Id);
+        var carro1 = await _db.Carros.FindAsync(carro.Id);
 
-        if (carroExistente != null)
+        if (carro1 == null)
         {
-            DataCarro.Carros.Remove(carroExistente);
+            return NotFound();
         }
+
+        _db.Carros.Remove(carro1);
+
+        await _db.SaveChangesAsync();
         
         return RedirectToAction("Vender");
     }
