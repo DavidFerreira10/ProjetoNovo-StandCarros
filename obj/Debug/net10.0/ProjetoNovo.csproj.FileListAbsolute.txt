@@ -203,3 +203,4 @@ C:\Users\bitss\Desktop\Treino_C\ProjetoNovo\bin\Debug\net10.0\runtimes\win-x64\n
 C:\Users\bitss\Desktop\Treino_C\ProjetoNovo\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Windows.Extensions.dll
 C:\Users\bitss\Desktop\Treino_C\ProjetoNovo\obj\Debug\net10.0\ProjetoNovo.csproj.AssemblyReference.cache
 C:\Users\bitss\Desktop\Treino_C\ProjetoNovo\obj\Debug\net10.0\ProjetoN.EB46825A.Up2Date
+C:\Users\bitss\Desktop\Treino_C\ProjetoNovo\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll

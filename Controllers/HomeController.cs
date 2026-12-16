@@ -4,6 +4,7 @@ using ProjetoNovo.Models;
 using ProjetoNovo.Models.dados;
 using ProjetoNovo.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace ProjetoNovo.Controllers;
 public class HomeController : Controller
