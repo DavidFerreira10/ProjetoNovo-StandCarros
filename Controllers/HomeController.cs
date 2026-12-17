@@ -5,6 +5,8 @@ using ProjetoNovo.Models.dados;
 using ProjetoNovo.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace ProjetoNovo.Controllers;
 public class HomeController : Controller
@@ -31,6 +33,7 @@ public class HomeController : Controller
         return View();
     }
 
+    [Authorize(Roles = "Admin,User")]
     public async Task<IActionResult> Vender(string? marca)
     {
         var carros = await _db.Carros.ToListAsync();
@@ -51,14 +54,14 @@ public class HomeController : Controller
     {
         return View();
     }
-
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult AdicionarAutomovel()
     {   
         
         return View();
     }
-
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> AdicionarAutomovel(Carro carro)
     {   
@@ -68,6 +71,8 @@ public class HomeController : Controller
         
         return RedirectToAction("Vender");
     }
+
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Editar(int id)
     {   
@@ -82,7 +87,7 @@ public class HomeController : Controller
         return View(carro);
         
     }
-
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Editar(Carro carro)
     {   
@@ -102,7 +107,7 @@ public class HomeController : Controller
         
         return RedirectToAction("Vender");
     }
-
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Apagar(int id)
     {   
@@ -117,7 +122,7 @@ public class HomeController : Controller
         return View(carro);
         
     }
-
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Apagar(Carro carro)
     {   

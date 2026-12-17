@@ -18,16 +18,15 @@ public class AccountController : Controller
     }
     
     [HttpPost]
-    public async Task<IActionResult> Register(string email, string password)
+    public async Task<IActionResult> Register(string email, string password, bool admin)
     {
         var user = new IdentityUser {UserName = email, Email = email};
-        var result = await _userManager.CreateAsync(user, password);
-        if (result.Succeeded)
-        {
-            return RedirectToAction("Login");
-        }
 
-        //return BadRequest(result.Errors);
+        var result = await _userManager.CreateAsync(user, password);
+
+        // Verificar se foi selecionada a opção Admin
+        string role = admin ? "Admin" : "User";
+
         if (result.Succeeded)
         {
             return RedirectToAction("Login");
@@ -37,6 +36,9 @@ public class AccountController : Controller
         {
             ModelState.AddModelError(string.Empty, error.Description);
         }
+
+        await _userManager.DeleteAsync(user);
+
         return View();
     }
     
@@ -50,9 +52,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> Login(string email, string password)
     {
-        var result = await _signInManager.PasswordSignInAsync(
-        email, password, isPersistent: false, lockoutOnFailure: false
-        );
+        var result = await _signInManager.PasswordSignInAsync(email, password, isPersistent: false, lockoutOnFailure: false);
         if (result.Succeeded) { return RedirectToAction("Index", "Home"); }
         
         //return BadRequest("Credenciais inválidas.");

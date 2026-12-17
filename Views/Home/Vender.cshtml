@@ -21,10 +21,10 @@
             <button type="submit" class="btn btn-primary">Filtrar</button>
         </form>
     </div>
-
+@if (User.IsInRole("Admin")){
     <div class="col-auto">
         <a asp-controller="Home" asp-action="AdicionarAutomovel" class="btn btn-secondary">Adicionar Automóvel</a>
-    </div>
+    </div>}
 
 </div>
 
@@ -59,8 +59,8 @@
                         <a href="#" class="btn btn-success btn-venda">
                             Vender
                         </a>
-                        <a asp-controller="Home" asp-action="Editar" asp-route-id="@carro.Id" type="submit" class="btn btn-primary">Editar</a>      
-                        <a asp-controller="Home" asp-action="Apagar" asp-route-id="@carro.Id" type="submit" class="btn btn-danger">Apagar</a>      
+                        @if (User.IsInRole("Admin")){<a asp-controller="Home" asp-action="Editar" asp-route-id="@carro.Id" type="submit" class="btn btn-primary">Editar</a>      
+                        <a asp-controller="Home" asp-action="Apagar" asp-route-id="@carro.Id" type="submit" class="btn btn-danger">Apagar</a>} 
                     </div>
                 </div>
             </div>
